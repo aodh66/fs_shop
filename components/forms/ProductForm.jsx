@@ -65,10 +65,14 @@ if(product) {
             <TextField
               type="text"
               {...field}
-              label="image"
+              label="image path or URL"
+              placeholder="/product-images/candle.webp"
               fullWidth
               error={!!errors.image}
-              helperText={errors.image?.message}
+              helperText={
+                errors.image?.message ||
+                "Use a file under public/product-images/, e.g. /product-images/candle.webp"
+              }
               inputProps={{ style: { color: `${lightTextColor}` } }}
               InputLabelProps={{ style: { color: `${lightTextColor}`, filter: `${textShadow}` } }}
             />
